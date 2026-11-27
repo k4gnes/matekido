@@ -296,7 +296,7 @@
         "football": "🏆 Mennyi a nézőszám a meccsen?",
         "cooking": "🥘 Mennyi liszt kell a tésztához?",
         "animals": "🦁 Mennyi a takarmányadag?",
-        "space": "🚀 Mennyi üzemanyag van a űrhajón?",
+        "space": "🚀 Mennyi üzemanyag van az űrhajón?",
         "tram": "🚋 Hány utas van a villamoson?"
       },
       "tasks": 12
@@ -2722,7 +2722,7 @@
         "cooking": "🍳 Becslés a konyhában",
         "football": "⚽ Becslés a meccsen",
         "animals": "🦁 Becslés az állatkertben",
-        "space": "🤖 Becslés a űrben",
+        "space": "🤖 Becslés az űrben",
         "tram": "🚋 Becslés a városban"
       },
       "tasks": 5

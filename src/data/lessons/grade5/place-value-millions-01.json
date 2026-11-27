@@ -24,7 +24,7 @@
           "illustration": "<div style='margin:1rem 0; line-height:2.2;'><span style='font-size:2.5rem;'>🏆</span> <span style='font-size:1.1rem;'>= 1000 szurkoló</span></div><div style='font-size:0.95rem; opacity:0.8;'>1000 szurkoló = 1 szektor · 1000 szektor = 1 millió szurkoló</div>"
         },
         "cooking": {
-          "title": "🥘 Hány hozzávaló kell a városi étkezdenek?",
+          "title": "🥘 Hány hozzávaló kell a városi étkezdének?",
           "text": "Egy ládában ezer hozzávaló, száz ládában százezer, ezer ládában millió! Most már 1 000 000-ig rakod össze a számokat a helyiértékeikből!",
           "illustration": "<div style='margin:1rem 0; line-height:2.2;'><span style='font-size:2.5rem;'>🥘</span> <span style='font-size:1.1rem;'>= 1000 hozzávaló</span></div><div style='font-size:0.95rem; opacity:0.8;'>1000 hozzávaló = 1 láda · 1000 láda = 1 millió hozzávaló</div>"
         },
@@ -81,7 +81,7 @@
     {
       "type": "celebration",
       "title": "🎉 Ügyes voltál!",
-      "text": "1 000 000-ig is tökéletesen rakod össze a számokat milliókból, száezerekből, tíezerekből, ezresekből, százasokból, tízesekből és egyesekből!",
+      "text": "1 000 000-ig is tökéletesen rakod össze a számokat milliókból, százezerekből, tízezerekből, ezresekből, százasokból, tízesekből és egyesekből!",
       "worldTitles": {
         "postman": {
           "title": "🚚 Nagy vagy!",
@@ -97,7 +97,7 @@
         },
         "cooking": {
           "title": "🥘 Szép munka!",
-          "text": "Minden hozzávalót jól megszámoltál a nagy étkezdehez!"
+          "text": "Minden hozzávalót jól megszámoltál a nagy étkezdéhez!"
         },
         "animals": {
           "title": "🦛 Ügyes voltál!",

@@ -72,7 +72,7 @@ export function generateSubtraction(options = {}) {
             continue;
         }
 
-        // Csak b legyen kerek tizes (a véletlen marad)
+        // Csak b legyen kerek tízes (a véletlen marad)
         if (bMultiplesOfTen) {
             b = Math.ceil(b / 10) * 10;
             if (b < 10 || b >= a) continue;

@@ -22,7 +22,7 @@
                     "text": "Nem kell pontosan számolni, elég kerekíteni vagy becsülni, hogy megkapjuk a nagyságrendet!"
                 },
                 "cooking": {
-                    "title": "🥘 Mennyi hozzávaló kell az étkezdenek?",
+                    "title": "🥘 Mennyi hozzávaló kell az étkezdének?",
                     "text": "Nem kell pontosan számolni, elég kerekíteni vagy becsülni, hogy megkapjuk a nagyságrendet!"
                 },
                 "animals": {
@@ -83,7 +83,7 @@
                 },
                 "cooking": {
                     "title": "🥘 Szép munka!",
-                    "text": "Minden hozzavalószámnál jól kerekítettél és becsültél!"
+                    "text": "Minden hozzávalószámnál jól kerekítettél és becsültél!"
                 },
                 "animals": {
                     "title": "🦛 Ügyes voltál!",

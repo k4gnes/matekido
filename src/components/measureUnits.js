@@ -36,7 +36,7 @@ const KIND_CONFIG = {
     },
     area: {
         title: "Terület-mérés",
-        hint: "1 m² = 100 dm² = 10 000 cm², 1 dm² = 100 cm². Előre szorozz 100-zal, visszafelé oszts 100-zal"
+        hint: "1 m² = 100 dm² = 10 000 cm², 1 dm² = 100 cm². Előre szorozz 100-zal, visszafelé oszd 100-zal"
     },
     capacity: {
         title: "Térfogat-egységek",

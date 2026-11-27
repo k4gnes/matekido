@@ -57,7 +57,7 @@ Nehézség: 1 = alapozó, 2 = közepes, 3 = haladó, 4 = mester.
 |---|---|---|---|---|---|
 | 31 | Egyenlő csoportok | [Egyenlő csoportok](?lesson=mult-prep-01) | Egyenlő csoportok | 30 | 2 |
 | 32 | Ismételt összeadás | [Ismételt összeadás](?lesson=mult-prep-02) | Ismételt összeadás | 50 | 2 |
-| 33 | Számlálás lépésekben | [Számolás kettesével, ötösével, tizesével](?lesson=mult-prep-03) | Lépegető számolás | 50 | 2 |
+| 33 | Számlálás lépésekben | [Számolás kettesével, ötösével, tízesével](?lesson=mult-prep-03) | Lépegető számolás | 50 | 2 |
 | 34 | Szorzótábla | [Szorzás 2, 5, 10-es táblával](?lesson=multiplication-01) | Szorzótábla | 100 | 2 |
 | 35 | Szorzótábla | [Szorzás 3, 4-es táblával](?lesson=multiplication-02) | Szorzótábla | 100 | 2 |
 | 36 | Szorzótábla | [Vegyes szorzásgyakorlás](?lesson=multiplication-03) | Szorzótábla | 100 | 3 |

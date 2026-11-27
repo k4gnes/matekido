@@ -1,34 +1,34 @@
 {
   "id": "grade2-mult-prep-03",
-  "title": "🧩 Számolás kettesével, ötösével, tizesével",
+  "title": "🧩 Számolás kettesével, ötösével, tízesével",
   "steps": [
     {
       "type": "scene",
-      "title": "🧩 Számolás kettesével, ötösével, tizesével",
+      "title": "🧩 Számolás kettesével, ötösével, tízesével",
       "text": "Ismered a számsorokat? Találd ki, mi a hiányzó szám!",
       "worldTitles": {
         "racing": {
-          "title": "🏎️ Számolás kettesével, ötösével, tizesével",
+          "title": "🏎️ Számolás kettesével, ötösével, tízesével",
           "text": "A rajtszámok sorban jönnek! Találd ki, mi a hiányzó szám!"
         },
         "football": {
-          "title": "⚽ Számolás kettesével, ötösével, tizesével",
+          "title": "⚽ Számolás kettesével, ötösével, tízesével",
           "text": "A gólok sorban jönnek! Találd ki, mi a hiányzó szám!"
         },
         "cooking": {
-          "title": "🍳 Számolás kettesével, ötösével, tizesével",
+          "title": "🍳 Számolás kettesével, ötösével, tízesével",
           "text": "A tányérok sorban jönnek! Találd ki, mi a hiányzó szám!"
         },
         "animals": {
-          "title": "🦁 Számolás kettesével, ötösével, tizesével",
+          "title": "🦁 Számolás kettesével, ötösével, tízesével",
           "text": "Az állatok sorban jönnek! Találd ki, mi a hiányzó szám!"
         },
         "space": {
-          "title": "🤖 Számolás kettesével, ötösével, tizesével",
+          "title": "🤖 Számolás kettesével, ötösével, tízesével",
           "text": "Az egységek sorban jönnek! Találd ki, mi a hiányzó szám!"
         },
         "tram": {
-          "title": "🚋 Számolás kettesével, ötösével, tizesével",
+          "title": "🚋 Számolás kettesével, ötösével, tízesével",
           "text": "Az egységek sorban jönnek! Találd ki, mi a hiányzó szám!"
         }
       }

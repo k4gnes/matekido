@@ -22,7 +22,7 @@
         },
         "cooking": {
           "title": "🍳 Adagok a konyhában",
-          "text": "A tésztát előbb felezed, utána annak is csak a felét főzed meg. Kerekíts le!"
+          "text": "A tésztát előbb felezed, utána annak is csak a felét főzöd meg. Kerekíts le!"
         },
         "animals": {
           "title": "🦁 Az eleségek felosztása",
@@ -65,7 +65,7 @@
         },
         "racing": {
           "title": "🏁 Nagy vagy!",
-          "text": "Minden körüljarást pontosan kiszámoltál a pályán!"
+          "text": "Minden körüljárást pontosan kiszámoltál a pályán!"
         },
         "football": {
           "title": "🏆 Nagy vagy!",

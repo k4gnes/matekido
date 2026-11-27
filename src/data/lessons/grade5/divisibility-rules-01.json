@@ -15,7 +15,7 @@
                 },
                 "racing": {
                     "title": "🏁 Melyik szám osztható 4-gyel?",
-                    "text": "Ha egy szám utolsó két számjegyeosztható 4-gyel, akkor a teljes szám is az!"
+                    "text": "Ha egy szám utolsó két számjegye osztható 4-gyel, akkor a teljes szám is az!"
                 },
                 "football": {
                     "title": "🏆 Melyik szám osztható 6-tal?",
@@ -81,7 +81,7 @@
                 },
                 "cooking": {
                     "title": "🥘 Szép munka!",
-                    "text": "Minden hozzavalószámnál felismerted az oszthatóságot!"
+                    "text": "Minden hozzávalószámnál felismerted az oszthatóságot!"
                 },
                 "animals": {
                     "title": "🦛 Ügyes voltál!",

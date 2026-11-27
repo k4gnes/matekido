@@ -5,7 +5,7 @@
         {
             "type": "scene",
             "title": "📐 Új egységek: terület és térfogat",
-            "text": "A területet négyzetegységekkel mérjük: 1 m² = 100 dm² = 10 000 cm², és 1 dm² = 100 cm². Előre 100-zal szorzol, visszafelé 100-zal osztol. A térfogatnál egy zseniális egyszerűség vár: 1 dm³ = 1 l – ugyanaz a mennyiség, csak másik egység, a szám nem is változik! Kezdődhet a mérés?",
+            "text": "A területet négyzetegységekkel mérjük: 1 m² = 100 dm² = 10 000 cm², és 1 dm² = 100 cm². Előre 100-zal szorzol, visszafelé 100-zal osztasz. A térfogatnál egy zseniális egyszerűség vár: 1 dm³ = 1 l – ugyanaz a mennyiség, csak másik egység, a szám nem is változik! Kezdődhet a mérés?",
             "worldTitles": {
                 "postman": {
                     "title": "📮 Címke és csomag",

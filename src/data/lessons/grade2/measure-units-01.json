@@ -6,7 +6,7 @@
     {
       "type": "scene",
       "title": "📏 Hosszúság-mérés",
-      "text": "A hosszúságot méterben (m), deciméterben (dm) és centiméterben (cm) mérjük. 1 méter 10 dm, 1 déciméter 10 cm, tehát 1 méter 100 cm!",
+      "text": "A hosszúságot méterben (m), deciméterben (dm) és centiméterben (cm) mérjük. 1 méter 10 dm, 1 deciméter 10 cm, tehát 1 méter 100 cm!",
       "worldTitles": {
         "racing": {
           "title": "🔧 Hosszúság-mérés a boxutcában",

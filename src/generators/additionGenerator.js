@@ -123,7 +123,7 @@ export function generateAddition(options = {}) {
             if (b < minB || b > maxB) continue;
         }
 
-        // Csak b legyen kerek tizes (a véletlen marad)
+        // Csak b legyen kerek tízes (a véletlen marad)
         if (bMultiplesOfTen) {
             b = Math.ceil(b / 10) * 10;
             if (b < minB || b > maxB) continue;
@@ -141,7 +141,7 @@ export function generateAddition(options = {}) {
             if (b < minB || b > maxB) continue;
         }
 
-        // Tízesátlépés tiltása: b ne legyen nagyobb, mint a hiányzó egyesek a következő tizesig
+        // Tízesátlépés tiltása: b ne legyen nagyobb, mint a hiányzó egyesek a következő tízesig
         if (noCrossTen) {
             const onesA = a % 10;
             if (onesA === 0) continue;

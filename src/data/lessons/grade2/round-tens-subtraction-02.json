@@ -4,15 +4,15 @@
     "steps": [
         {
             "type": "scene",
-            "title": "🎒 Véletlen szám - kerek tizes!",
+            "title": "🎒 Véletlen szám - kerek tízes!",
             "text": "A postás kiszállított néhány csomagot kerek utcákba! Vonj ki egy kerek tízest a véletlen számból!",
             "worldTitles": {
                 "racing": {
-                    "title": "🏁 Véletlen szám - kerek tizes!",
+                    "title": "🏁 Véletlen szám - kerek tízes!",
                     "text": "A versenyző teljesített néhány kört! Vonj ki egy kerek tízest a véletlen számból!"
                 },
                 "football": {
-                    "title": "⚽ Véletlen szám - kerek tizes!",
+                    "title": "⚽ Véletlen szám - kerek tízes!",
                     "text": "A játékos lőtt néhány gólt! Vonj ki egy kerek tízest a véletlen számból!"
                 },
                 "cooking": {

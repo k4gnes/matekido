@@ -17,7 +17,7 @@
       "worldTitles": {
         "postman": "🚚 Hány levél jut száz rakományra?",
         "racing": "🏁 Hány alkatrész kell a nagy raktárba?",
-        "cooking": "🥘 Hány hozzávaló kell a városi étkezdenek?",
+        "cooking": "🥘 Hány hozzávaló kell a városi étkezdének?",
         "football": "🏆 Hány szurkoló jön a nagy stadionba?",
         "animals": "🦛 Hány állat van a teljes szafárián?",
         "space": "🛸 Hány robotot irányít a flotta?",
@@ -143,7 +143,7 @@
       "worldTitles": {
         "postman": "🚚 Mennyi levél érkezik össze?",
         "racing": "🏁 Mennyi alkatrész kell a raktárba?",
-        "cooking": "🥘 Mennyi hozzávaló kell az étkezdenek?",
+        "cooking": "🥘 Mennyi hozzávaló kell az étkezdének?",
         "football": "🏆 Mennyi néző jön a meccsre?",
         "animals": "🦛 Mennyi állat van a szafárián?",
         "space": "🛸 Mennyi robotot indít a flotta?",
@@ -661,7 +661,7 @@
       "type": "measure-units",
       "range": 10000,
       "mission": "📏 Átváltások tisztán",
-      "subtitle": "km ↔ m ↔ cm, t ↔ kg ↔ g, hl ↔ l ↔ dl – szorozz előre, oszts visszafelé",
+      "subtitle": "km ↔ m ↔ cm, t ↔ kg ↔ g, hl ↔ l ↔ dl – szorozz előre, oszd visszafelé",
       "file": "./data/lessons/grade5/unit-conversion-01.json",
       "worldTitles": {
         "postman": "📮 Csomag adatai átváltva",
@@ -2895,7 +2895,7 @@
     },
     {
       "id": "round-tens-addition-02",
-      "title": "Véletlen szám + kerek tizes",
+      "title": "Véletlen szám + kerek tízes",
       "grades": [
         2
       ],
@@ -2904,12 +2904,12 @@
       "difficulty": 2,
       "type": "addition",
       "range": 100,
-      "mission": "📮 Véletlen szám + kerek tizes",
-      "subtitle": "Véletlen számhoz kerek tizes hozzáadása",
+      "mission": "📮 Véletlen szám + kerek tízes",
+      "subtitle": "Véletlen számhoz kerek tízes hozzáadása",
       "file": "./data/lessons/grade2/round-tens-addition-02.json",
       "worldTitles": {
         "racing": "🏎️ Véletlen szám + kerek kör",
-        "cooking": "🍳 Véletlen mennyiség + kerek tizes",
+        "cooking": "🍳 Véletlen mennyiség + kerek tízes",
         "football": "⚽ Véletlen szám + kerek gól",
         "animals": "🦁 Takarmány számolása",
         "space": "🤖 Energia számolása",
@@ -3015,7 +3015,7 @@
     },
     {
       "id": "round-tens-subtraction-02",
-      "title": "Véletlen szám - kerek tizes",
+      "title": "Véletlen szám - kerek tízes",
       "grades": [
         2
       ],
@@ -3024,12 +3024,12 @@
       "difficulty": 2,
       "type": "subtraction",
       "range": 100,
-      "mission": "🎒 Véletlen szám - kerek tizes",
-      "subtitle": "Véletlen számból kerek tizes kivonása",
+      "mission": "🎒 Véletlen szám - kerek tízes",
+      "subtitle": "Véletlen számból kerek tízes kivonása",
       "file": "./data/lessons/grade2/round-tens-subtraction-02.json",
       "worldTitles": {
         "racing": "🏎️ Véletlen szám - kerek kör",
-        "cooking": "🍳 Véletlen mennyiség - kerek tizes",
+        "cooking": "🍳 Véletlen mennyiség - kerek tízes",
         "football": "⚽ Véletlen szám - kerek gól",
         "animals": "🦁 Maradék takarmány",
         "space": "🤖 Maradék energia",
@@ -3746,7 +3746,7 @@
     },
     {
       "id": "mult-prep-03",
-      "title": "Számolás kettesével, ötösével, tizesével",
+      "title": "Számolás kettesével, ötösével, tízesével",
       "grades": [
         2
       ],
@@ -3755,16 +3755,16 @@
       "difficulty": 2,
       "type": "skip-counting",
       "range": 50,
-      "mission": "🧩 Számolás kettesével, ötösével, tizesével",
+      "mission": "🧩 Számolás kettesével, ötösével, tízesével",
       "subtitle": "Számolás 2, 5, 10-esével",
       "file": "./data/lessons/grade2/mult-prep-03.json",
       "worldTitles": {
-        "racing": "🏎️ Számolás kettesével, ötösével, tizesével",
-        "cooking": "🍳 Számolás kettesével, ötösével, tizesével",
-        "football": "⚽ Számolás kettesével, ötösével, tizesével",
-        "animals": "🦁 Számolás kettesével, ötösével, tizesével",
-        "space": "🤖 Számolás kettesével, ötösével, tizesével",
-        "tram": "🚋 Számolás kettesével, ötösével, tizesével"
+        "racing": "🏎️ Számolás kettesével, ötösével, tízesével",
+        "cooking": "🍳 Számolás kettesével, ötösével, tízesével",
+        "football": "⚽ Számolás kettesével, ötösével, tízesével",
+        "animals": "🦁 Számolás kettesével, ötösével, tízesével",
+        "space": "🤖 Számolás kettesével, ötösével, tízesével",
+        "tram": "🚋 Számolás kettesével, ötösével, tízesével"
       },
       "tasks": 5
     },

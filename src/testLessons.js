@@ -2636,6 +2636,9 @@ function validateStep(step, ctx, range) {
             if (!Array.isArray(step.options) || step.options.length < 3) {
                 fail(ctx, "options túl kevés elemű");
             }
+            for (const o of step.options) {
+                if (!isInt(o) || o < 1) fail(ctx, `option nem pozitív egész: ${o}`);
+            }
             break;
         }
         case "measure-units": {

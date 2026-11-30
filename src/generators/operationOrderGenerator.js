@@ -304,28 +304,38 @@ function generatePowerTask(form) {
 
 function generateTask(bounds) {
     if (!bounds) {
-        const form = pick(FORMS);
-        const p = params(form);
-        const answer = compute(form, p.a, p.b, p.c);
-        const wrong = computeWrong(form, p.a, p.b, p.c);
-        let options = buildOptions(answer, wrong);
+        // Ugyanaz az őrző, mint a határolt úton: a `computeWrong` értéke
+        // (paren-sub: a − b·c, div-add: (a+b)/c) lehet negatív vagy tört.
+        for (let attempt = 0; attempt < 500; attempt++) {
+            const form = pick(FORMS);
+            const p = params(form);
+            const answer = compute(form, p.a, p.b, p.c);
+            if (!Number.isInteger(answer) || answer < 1) continue;
 
-        if (!options.includes(answer)) {
-            options = [answer, ...options.slice(0, 3)];
+            const wrong = computeWrong(form, p.a, p.b, p.c);
+            if (wrong === answer || !Number.isInteger(wrong) || wrong < 1) continue;
+
+            let options = buildOptions(answer, wrong);
+
+            if (!options.includes(answer)) {
+                options = [answer, ...options.slice(0, 3)];
+            }
+            options = shuffle(options);
+
+            return {
+                type: "operation-order",
+                form,
+                a: p.a,
+                b: p.b,
+                c: p.c,
+                expression: expressionText(form, p.a, p.b, p.c),
+                answer,
+                options,
+                explanation: explanation(form, p.a, p.b, p.c, answer)
+            };
         }
-        options = shuffle(options);
 
-        return {
-            type: "operation-order",
-            form,
-            a: p.a,
-            b: p.b,
-            c: p.c,
-            expression: expressionText(form, p.a, p.b, p.c),
-            answer,
-            options,
-            explanation: explanation(form, p.a, p.b, p.c, answer)
-        };
+        throw new Error("Nem sikerült műveleti sorrend feladatot generálni.");
     }
 
     for (let attempt = 0; attempt < 500; attempt++) {

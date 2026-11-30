@@ -230,9 +230,9 @@ async function testAgainButton() {
     ctx.cleanup();
 }
 
-async function testOptionsGame(render, name) {
+async function testOptionsGame(render, name, step = { duration: 0.3 }) {
     console.log(name);
-    const ctx = await playToSummary(render, { duration: 0.3 }, name);
+    const ctx = await playToSummary(render, step, name);
     if (!ctx) return;
     const nextBtn = buttonByText(ctx.root, "➡️ Tovább");
     if (!nextBtn) {
@@ -290,6 +290,55 @@ async function testMissedStaysAfterRetry() {
     check(Boolean(summary), `${name}: összegzés`);
     check(Boolean(summary) && summary.textContent.includes("Ezeket érdemes"), `${name}: a kijavított hiba a gyakorláslistán marad`);
     check(Boolean(summary) && !summary.textContent.includes("elsőre"), `${name}: nincs hamis dicséret`);
+    cleanup();
+}
+
+// ⚡ Előjeles szint: csak 6. osztálytól látszik, és a negatív feladatoknál
+// a kiértékelt válasznak egyeznie kell a böngésző saját számításával.
+async function testNegativeLevel() {
+    const name = "operationOrderPlay (⚡ Előjeles)";
+
+    const root3 = new El("div");
+    const cleanup3 = renderOperationOrderPlay({ duration: 0.3 }, root3, () => {}, null, null, null, 3);
+    check(!buttonByText(root3, "⚡ Előjeles"), `${name}: 3. osztályosnak nem jelenik meg`);
+    cleanup3();
+
+    const root6 = new El("div");
+    const cleanup6 = renderOperationOrderPlay({ duration: 0.3 }, root6, () => {}, null, null, null, 6);
+    check(Boolean(buttonByText(root6, "⚡ Előjeles")), `${name}: 6. osztályosnak megjelenik`);
+    cleanup6();
+
+    const root = new El("div");
+    const cleanup = renderOperationOrderPlay({ duration: 4, level: "neg" }, root, () => {}, null, null, null, 6);
+    buttonByText(root, "⏱️ Indul a perc!").click();
+
+    for (let i = 0; i < 5; i++) {
+        const fact = root.querySelector(".mult-play-fact");
+        if (!fact) break;
+        check(!root.textContent.includes("undefined"), `${name}: nincs undefined a(z ${i + 1}). feladatnál`);
+        const answer = parseAnswer(fact.textContent);
+        const right = root.querySelectorAll(".mult-play-option")
+            .find(btn => Number(btn.textContent.replace(/−/g, "-")) === answer);
+        if (!right) {
+            check(false, `${name}: a helyes válasz nincs a gombok közt (${fact.textContent} → ${answer})`);
+            break;
+        }
+        check(true, `${name}: ${fact.textContent} ${answer}`);
+        right.click();
+        await sleep(650);
+    }
+
+    // A kör addig fut, amíg az idő le nem jár; a "Befejezem" gomb csak akkor
+    // jön meg, ezért várunk rá, és csak utána nézzük az összegzést.
+    let summary = root.querySelector(".mult-play-summary");
+    for (let i = 0; i < 40 && !summary; i++) {
+        const finish = buttonByText(root, "🏁 Befejezem");
+        if (finish) finish.click();
+        await sleep(100);
+        summary = root.querySelector(".mult-play-summary");
+    }
+    check(Boolean(summary), `${name}: összegzés`);
+    check(!root.textContent.includes("undefined"), `${name}: nincs undefined az összegzésben`);
     cleanup();
 }
 
@@ -399,6 +448,7 @@ await testOptionsGame(renderRootPlay, "rootPlay");
 await testOptionsGame(renderPercentPlay, "percentPlay");
 await testOptionsGame(renderIntegerPlay, "integerPlay");
 await testOptionsGame(renderOperationOrderPlay, "operationOrderPlay");
+await testNegativeLevel();
 await testMultiplicationChoice();
 await testMultiplicationInput();
 await testMissedStaysAfterRetry();

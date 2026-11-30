@@ -1,4 +1,4 @@
-import { createPlayGame, shuffle, weightedPick } from "./playEngine.js?v=1";
+import { createPlayGame, shuffle, weightedPick, fmtMinus } from "./playEngine.js?v=1";
 
 const RECORD_MODE = "operation-order-play";
 
@@ -14,7 +14,10 @@ const UI = {
 
 const LEVELS = [
     { id: "easy", label: "🌱 Könnyű", forms: ["mult-add", "mult-sub", "div-add", "paren-add", "paren-sub"] },
-    { id: "hard", label: "🔥 Kőkemény", forms: ["mult-add", "mult-add", "mult-sub", "div-add", "div-sub", "two-mult", "paren-add", "paren-sub", "chain", "paren-two"] }
+    { id: "hard", label: "🔥 Kőkemény", forms: ["mult-add", "mult-add", "mult-sub", "div-add", "div-sub", "two-mult", "paren-add", "paren-sub", "chain", "paren-two"] },
+    // A negatív számok a 6. osztály tananyaga, ezért a szint csak onnan jelenik meg
+    // (a lecke a 3–6. osztály közös, a Game.js a tanuló évfolyamát adja át).
+    { id: "neg", label: "⚡ Előjeles", minGrade: 6, forms: ["neg-mul-add", "neg-mul-rev", "neg-sub", "neg-div", "paren-neg", "paren-neg-add"] }
 ];
 
 const FORM_WEIGHT = {
@@ -27,7 +30,13 @@ const FORM_WEIGHT = {
     "paren-add": 3,
     "paren-sub": 2,
     "chain": 2,
-    "paren-two": 1
+    "paren-two": 1,
+    "neg-mul-add": 3,
+    "neg-mul-rev": 2,
+    "neg-sub": 3,
+    "neg-div": 2,
+    "paren-neg": 3,
+    "paren-neg-add": 2
 };
 
 function isParenForm(form) {
@@ -51,15 +60,23 @@ function evaluate(raw) {
     let i = 0;
 
     function factor() {
+        // Előjel: a kifejezés elején, zárójel után és művelet után is jöhet
+        // (pl. "−5", "(−3) × 4", "8 + (−6) ÷ 2"). A bináris jeleket a sum()
+        // és a term() már levágja, itt csak az operandus előtti előjel marad.
+        let sign = 1;
+        while (src[i] === "-" || src[i] === "+") {
+            if (src[i] === "-") sign = -sign;
+            i++;
+        }
         if (src[i] === "(") {
             i++;
             const value = sum();
             if (src[i] === ")") i++;
-            return value;
+            return sign * value;
         }
         const start = i;
         while (i < src.length && /\d/.test(src[i])) i++;
-        return Number(src.slice(start, i));
+        return sign * Number(src.slice(start, i));
     }
 
     function term() {
@@ -136,12 +153,28 @@ function buildExpression(form) {
             const a = random(4, 12);
             return `(${random(2, 9)} + ${random(2, 9)}) × (${a} − ${random(2, a - 1)})`;
         }
+        case "neg-mul-add":
+            return `${random(2, 9)} + ${random(2, 9)} × (−${random(2, 9)})`;
+        case "neg-mul-rev":
+            return `(−${random(2, 9)}) × ${random(2, 9)} + ${random(2, 9)}`;
+        case "neg-sub":
+            return `${random(3, 20)} − ${random(2, 9)} × (−${random(2, 9)})`;
+        case "neg-div": {
+            const c = random(2, 9);
+            return `${random(2, 9)} + (−${c * random(2, 9)}) ÷ ${c}`;
+        }
+        case "paren-neg":
+            return `(−${random(2, 9)} − ${random(2, 9)}) × ${random(2, 9)}`;
+        case "paren-neg-add":
+            return `(−${random(2, 9)} + ${random(2, 9)}) × ${random(2, 9)}`;
         default:
             return `${random(2, 9)} + ${random(2, 9)} × ${random(2, 9)}`;
     }
 }
 
-function buildOptions(expression, answer) {
+// `signed`: az előjeles szinten a negatív csali is értékes választás,
+// a pozitív szinteken viszont egyáltalán ne jelenjen meg negatív szám.
+function buildOptions(expression, answer, signed) {
     const flat = evaluateLeftToRight(expression);
     const noParen = evaluate(expression.replace(/[()]/g, ""));
     const candidates = [flat, noParen, answer + 1, answer - 1, answer + 2, answer - 2, answer + 10, answer - 10];
@@ -149,43 +182,53 @@ function buildOptions(expression, answer) {
     const options = [answer];
     for (const value of shuffle(candidates)) {
         if (options.length >= 4) break;
-        if (!Number.isInteger(value) || value < 0 || options.includes(value)) continue;
+        if (!Number.isInteger(value) || (value < 0 && !signed) || options.includes(value)) continue;
         options.push(value);
     }
+    // A kitöltő érték mindig nő, így ütközés esetén sem futhat végtelenül
+    // (a régi `answer + options.length + 3` ugyanazzal a számmal maradt volna).
+    let filler = answer + 4;
     while (options.length < 4) {
-        const filler = answer + options.length + 3;
         if (!options.includes(filler)) options.push(filler);
+        filler++;
     }
     return shuffle(options);
 }
 
-function buildTask(form) {
+function buildTask(form, signed) {
+    const usable = (value) => Number.isInteger(value) && (signed || value >= 0);
+
     let expression = buildExpression(form);
     let answer = evaluate(expression);
 
     let guard = 0;
-    while ((!Number.isInteger(answer) || answer < 0) && guard < 25) {
+    while (!usable(answer) && guard < 25) {
         expression = buildExpression(form);
         answer = evaluate(expression);
         guard++;
     }
-    if (!Number.isInteger(answer) || answer < 0) {
+    if (!usable(answer)) {
         expression = `${random(2, 9)} + ${random(2, 9)} × ${random(2, 9)}`;
         answer = evaluate(expression);
     }
 
-    return { expression, answer, options: buildOptions(expression, answer) };
+    return { expression, answer, options: buildOptions(expression, answer, signed) };
 }
 
-export function renderOperationOrderPlay(step, root, next, progress) {
+export function renderOperationOrderPlay(step, root, next, progress, onResult, onAttempt, grade) {
+    // A Game.js a tanuló évfolyamát adja át; ismeretlen évfolyamnál csak az
+    // alapszintek (az előjeles a 6. osztály tananyaga).
+    const levels = LEVELS.filter(l => l.minGrade === undefined || (grade != null && grade >= l.minGrade));
+
     return createPlayGame({
         recordMode: RECORD_MODE,
         ui: UI,
-        levels: LEVELS,
+        levels,
         defaultLevel: "hard",
         subtitleIdle: "🧮 Egyperces játék · műveleti sorrend",
         lead: "Milyen szinten számolsz? Egy perc alatt annyi feladatot oldasz meg helyesen, amennyit bírsz!",
         subtitleInGame: (state) => `🧮 Egyperces játék · ${LEVELS.find(l => l.id === state.level)?.label ?? ""}`,
+        fmt: fmtMinus,
 
         // A FORM_WEIGHT alapsúlyokat feltöltjük, hogy az első válaszok
         // súlyfrissítése is ugyanarról az értékről induljon.
@@ -198,7 +241,7 @@ export function renderOperationOrderPlay(step, root, next, progress) {
             const forced = state.served === 1 ? forms.filter(isParenForm) : [];
             state.served++;
             const form = forced.length > 0 ? pick(forced) : weightedPick(forms, f => state.weights.get(f) ?? 1);
-            const task = buildTask(form);
+            const task = buildTask(form, state.level === "neg");
             return {
                 key: form,
                 missedKey: task.expression,
@@ -210,8 +253,8 @@ export function renderOperationOrderPlay(step, root, next, progress) {
             };
         },
 
-        successMessage: (task) => `${task.expression} = ${task.answer}!`,
-        failMessage: (task) => `💡 ${task.expression} = ${task.answer}. Először a zárójel, aztán a szorzás és az osztás, végül az összeadás és a kivonás.`,
+        successMessage: (task) => `${task.expression} = ${fmtMinus(task.answer)}!`,
+        failMessage: (task) => `💡 ${task.expression} = ${fmtMinus(task.answer)}. Először a zárójel, aztán a szorzás és az osztás, végül az összeadás és a kivonás.`,
         correctDelay: () => 600,
         wrongDelay: () => 2200,
         chipText: (task) => task.expression,

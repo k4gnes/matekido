@@ -31,7 +31,7 @@ import { renderWordProblem } from "../components/wordProblem.js?v=34";
 import { renderMultPrep } from "../components/multPrep.js?v=11";
 import { renderMultiplication } from "../components/multiplication.js?v=7";
 import { renderMultiplicationPlay } from "../components/multiplicationPlay.js?v=12";
-import { renderOperationOrderPlay } from "../components/operationOrderPlay.js?v=7";
+import { renderOperationOrderPlay } from "../components/operationOrderPlay.js?v=8";
 import { renderIntegerPlay } from "../components/integerPlay.js?v=3";
 import { renderPowerPlay } from "../components/powerPlay.js?v=3";
 import { renderRootPlay } from "../components/rootPlay.js?v=1";
@@ -798,7 +798,8 @@ export class Game {
             () => this.next(),
             progress,
             (isCorrect) => this.onResult(isCorrect, skill),
-            () => this.onAttempt()
+            () => this.onAttempt(),
+            this.getLessonGrade()
         );
         this.componentCleanup = typeof cleanup === "function" ? cleanup : null;
 

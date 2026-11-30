@@ -203,6 +203,7 @@ export function renderOperationOrderPlay(step, root, next, progress) {
                 key: form,
                 missedKey: task.expression,
                 display: `${task.expression} = ?`,
+                expression: task.expression,
                 answer: task.answer,
                 options: task.options,
                 form: form

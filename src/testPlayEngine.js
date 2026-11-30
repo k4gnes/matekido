@@ -193,6 +193,10 @@ async function playToSummary(render, step, name) {
     check(true, `${name}: helyes gomb kiválasztható`);
     right.click();
 
+    // A visszajelző mondat a feladat `expression` mezőjéből áll – ha az
+    // hiányzik a taskből, itt "undefined" jelenik meg.
+    check(!root.textContent.includes("undefined"), `${name}: nincs undefined a válasz visszajelzésében`);
+
     // A válasz után a kör lezárul, amint lejár az idő (~400 ms).
     await sleep(650);
 
